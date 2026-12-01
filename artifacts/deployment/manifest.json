@@ -1,0 +1,27 @@
+{
+    "model_name": "NASA-CMAPSS-FD001-XGBoost",
+    "model_version": "1",
+    "model_alias": "champion",
+    "training_run_id": "176e1b5782d04162b7c3b8a247a4f8ee",
+    "model_format": "xgboost_json",
+    "features": [
+        "cycle",
+        "setting_1",
+        "setting_2",
+        "sensor_2",
+        "sensor_3",
+        "sensor_4",
+        "sensor_6",
+        "sensor_7",
+        "sensor_8",
+        "sensor_9",
+        "sensor_11",
+        "sensor_12",
+        "sensor_13",
+        "sensor_14",
+        "sensor_15",
+        "sensor_17",
+        "sensor_20",
+        "sensor_21"
+    ]
+}

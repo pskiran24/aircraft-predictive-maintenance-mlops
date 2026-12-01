@@ -1,0 +1,53 @@
+
+services:
+
+  # -----------------------------------------------
+  # MLFLOW TRACKING SERVER
+  # -----------------------------------------------
+
+  mlflow:
+    image: nasa-cmapss-api:v1
+    container_name: nasa-cmapss-mlflow
+
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --artifacts-destination
+      - /mlartifacts
+
+    ports:
+      - "5000:5000"
+
+    volumes:
+      - ./mlflow-docker:/mlflow
+      - ./mlartifacts-docker:/mlartifacts
+
+    user: "0:0"
+
+    restart: unless-stopped
+
+
+  # -----------------------------------------------
+  # FASTAPI PREDICTION SERVICE
+  # -----------------------------------------------
+
+  api:
+    image: nasa-cmapss-api:v2
+    container_name: nasa-cmapss-api
+
+    ports:
+      - "8001:8000"
+
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+
+    depends_on:
+      - mlflow
+
+    restart: unless-stopped

@@ -1,0 +1,79 @@
+
+# ============================================================
+# Python environments and cache
+# ============================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ============================================================
+# Development tools
+# ============================================================
+.ipynb_checkpoints/
+.ipython/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ============================================================
+# Git
+# ============================================================
+.git/
+.gitignore
+
+# ============================================================
+# Raw and processed datasets
+# ============================================================
+data/raw/
+data/interim/
+data/processed/
+
+# ============================================================
+# Local MLflow tracking data
+# ============================================================
+mlruns/
+mlartifacts/
+mlflow.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Dockerized MLflow data
+mlflow-docker/
+mlartifacts-docker/
+
+# ============================================================
+# Training outputs
+# ============================================================
+logs/
+*.log
+*.tmp
+
+# ============================================================
+# Local model artifacts
+# Keep only deployment artifacts required by the API
+# ============================================================
+artifacts/models/
+artifacts/evaluation/
+artifacts/predictions/
+
+# ============================================================
+# Environment variables and secrets
+# ============================================================
+.env
+.env.*
+!.env.example
+
+# ============================================================
+# IDE and operating system files
+# ============================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

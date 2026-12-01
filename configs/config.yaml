@@ -1,0 +1,17 @@
+project:
+  name: aircraft-predictive-maintenance-mlops
+  dataset: NASA-CMAPSS
+  subset: FD001
+
+data:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+
+training:
+  random_state: 42
+  rul_cap: 125
+  validation_fraction: 0.2
+
+tracking:
+  experiment_name: cmaps-fd001-rul
