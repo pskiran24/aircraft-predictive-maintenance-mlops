@@ -1,65 +1,116 @@
 
-# Python
+# ==========================================
+# PYTHON
+# ==========================================
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
 *.egg-info/
-.pytest_cache/
-.coverage
-htmlcov/
+dist/
+build/
 
-# Virtual environments
+# ==========================================
+# VIRTUAL ENVIRONMENTS
+# ==========================================
 .venv/
 venv/
 env/
+ENV/
+.python-version
 
-# Jupyter
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ==========================================
+# JUPYTER
+# ==========================================
 .ipynb_checkpoints/
-.ipython/
 
-# Data - keep directory placeholders only
+# ==========================================
+# IDE & EDITORS
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# DATASETS
+# ==========================================
 data/raw/*
-!data/raw/.gitkeep
-
 data/interim/*
-!data/interim/.gitkeep
-
 data/processed/*
+
+!data/raw/.gitkeep
+!data/interim/.gitkeep
 !data/processed/.gitkeep
 
-# MLflow local tracking
+# ==========================================
+# MODEL EXPERIMENTS & LOCAL ARTIFACTS
+# ==========================================
 mlruns/
 mlartifacts/
 mlflow.db
-*.db
-*.sqlite
-*.sqlite3
+mlflow.db-shm
+mlflow.db-wal
 mlflow-docker/
 mlartifacts-docker/
 
-# Model artifacts
+# Keep deployment model artifacts
+!artifacts/
 artifacts/*
 !artifacts/deployment/
 artifacts/deployment/*
 !artifacts/deployment/champion.json
 !artifacts/deployment/manifest.json
 
-# Logs
-logs/
+# ==========================================
+# LOGS & TEMPORARY FILES
+# ==========================================
 *.log
+logs/
+tmp/
+temp/
 
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
+# ==========================================
+# TESTING & COVERAGE
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
 
-# IDE
-.vscode/
-.idea/
+# ==========================================
+# STREAMLIT DASHBOARD
+# ==========================================
+.streamlit/
+!dashboard/
+dashboard/__pycache__/
 
-# OS
+# Ignore generated sample data
+dashboard/sample_engines.csv
+
+# ==========================================
+# DOCKER
+# ==========================================
+*.tar
+*.tar.gz
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Temporary files
-*.tmp
