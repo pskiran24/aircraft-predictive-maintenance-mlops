@@ -18,3 +18,4 @@ pytest-cov
 ruff
 httpx
 httpx2
+requests
