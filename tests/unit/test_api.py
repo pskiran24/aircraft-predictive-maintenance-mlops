@@ -1,4 +1,7 @@
 
+import json
+import logging
+
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
@@ -196,3 +199,67 @@ def test_unexpected_prediction_error_returns_500(client, monkeypatch):
 
     assert response.status_code == 500
     assert response.json()["detail"] == "Prediction failed."
+
+
+# --------------------------------------------------
+# STRUCTURED LOGGING TESTS
+# --------------------------------------------------
+
+def test_successful_prediction_logs_structured_events(client, caplog):
+    """Verify successful predictions generate structured log events."""
+
+    caplog.set_level(
+        logging.INFO,
+        logger="nasa_cmapss_api",
+    )
+
+    response = client.post(
+        "/predict",
+        json=[create_valid_payload()],
+    )
+
+    assert response.status_code == 200
+
+    # Extract JSON log records
+    log_events = [
+        json.loads(record.getMessage())
+        for record in caplog.records
+        if record.name == "nasa_cmapss_api"
+    ]
+
+    events_by_name = {
+        event["event"]: event
+        for event in log_events
+    }
+
+    # Verify all expected events
+    assert "prediction_request_received" in events_by_name
+    assert "prediction_generated" in events_by_name
+    assert "prediction_request_completed" in events_by_name
+
+    # Verify prediction details
+    prediction = events_by_name["prediction_generated"]
+
+    assert prediction["unit_id"] == 1
+    assert prediction["cycle"] == 31
+    assert prediction["predicted_RUL"] == 42.5
+
+    # Verify request completion details
+    completed = events_by_name["prediction_request_completed"]
+
+    assert completed["status"] == "success"
+    assert completed["batch_size"] == 1
+    assert completed["predictions_generated"] == 1
+    assert completed["latency_ms"] >= 0
+
+    # Verify all events share the same request ID
+    request_ids = {
+        events_by_name[event]["request_id"]
+        for event in [
+            "prediction_request_received",
+            "prediction_generated",
+            "prediction_request_completed",
+        ]
+    }
+
+    assert len(request_ids) == 1
