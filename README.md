@@ -31,6 +31,8 @@ Given an engine's operational settings and sensor measurements, the trained mach
 - Monitor prediction requests, model outputs, failures, and API latency.
 
 > This is a research and portfolio project using simulated engine data. Predictions are not intended for actual aircraft maintenance decisions.
+![Uploading image.png…]()
+
 
 ## 2. Live Application
 
